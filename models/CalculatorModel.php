@@ -186,9 +186,12 @@ class CalculatorModel {
 
     private function calculateModules($harina) {
         $H = $harina;
-        $fsc = ($H['sio2'] > 0) ? (100 * $H['cao']) / (2.8 * $H['sio2'] + 1.18 * $H['al2o3'] + 0.65 * $H['fe2o3']) : 0;
-        $ms = (($H['al2o3'] + $H['fe2o3']) > 0) ? $H['sio2'] / ($H['al2o3'] + $H['fe2o3']) : 0;
-        $mf = ($H['fe2o3'] > 0) ? $H['al2o3'] / $H['fe2o3'] : 0;
+        $denominator_fsc = 2.8 * floatval($H['sio2']) + 1.18 * floatval($H['al2o3']) + 0.65 * floatval($H['fe2o3']);
+        $fsc = ($denominator_fsc > 0) ? (100 * floatval($H['cao'])) / $denominator_fsc : 0;
+        $denominator_ms = floatval($H['al2o3']) + floatval($H['fe2o3']);
+        $ms = ($denominator_ms > 0) ? floatval($H['sio2']) / $denominator_ms : 0;
+        $denominator_mf = floatval($H['fe2o3']);
+        $mf = ($denominator_mf > 0) ? floatval($H['al2o3']) / $denominator_mf : 0;
         return ['fsc' => $fsc, 'ms' => $ms, 'mf' => $mf];
     }
 
